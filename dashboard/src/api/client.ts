@@ -21,11 +21,9 @@ type FetchEventsResponse = {
 const TOKEN: string =
   import.meta.env.VITE_HEALER_TOKEN ?? "test-token-local-dev";
 const TENANT_ID: string =
-  import.meta.env.VITE_HEALER_TENANT_ID ??
-  "6823bde2-b92d-4718-864e-c167583824fa";
+  import.meta.env.VITE_HEALER_TENANT_ID ?? "";
 const PROJECT_ID: string =
-  import.meta.env.VITE_HEALER_PROJECT_ID ??
-  "31dc1b73-fa00-446e-b760-937a673d065b";
+  import.meta.env.VITE_HEALER_PROJECT_ID ?? "";
 
 export async function fetchEvents(
   limit = 50,

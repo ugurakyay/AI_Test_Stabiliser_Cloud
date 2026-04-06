@@ -7,7 +7,10 @@
     "build": "tsc",
     "start": "node dist/api/server.js",
     "dev": "nodemon --watch src --ext ts --exec ts-node src/api/server.ts",
-    "seed": "ts-node scripts/seed.ts"
+    "seed": "ts-node scripts/seed.ts",
+    "seed:reset": "ts-node scripts/seed.ts --reset",
+    "setup": "bash setup.sh",
+    "stop": "bash stop.sh"
   },
   "keywords": [],
   "author": "",

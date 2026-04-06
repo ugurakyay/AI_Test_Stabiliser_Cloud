@@ -16,6 +16,9 @@ CREATE TABLE IF NOT EXISTS projects (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS projects_tenant_name_unique
+  ON projects (tenant_id, name);
+
 CREATE TABLE IF NOT EXISTS service_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id UUID REFERENCES tenants(id),

@@ -1,36 +1,41 @@
 ## Local development
 
-1. Start database
+### Prerequisites
+- macOS or Linux
+- [Homebrew](https://brew.sh) (macOS only)
+- Git
+
+### One-command setup
+
+Clone the repo and run:
 
 ```bash
-docker-compose up -d
+npm run setup
 ```
 
-2. Seed test data
+This command automatically:
+- checks Node.js version (requires 20+, recommends 22+),
+- installs and starts PostgreSQL if missing,
+- creates `healerdb`,
+- installs dependencies for both API and dashboard,
+- creates `.env` from `.env.example` (if needed),
+- seeds the database,
+- writes `../ai-test-stabilizer/.env` and `dashboard/.env`,
+- starts API (`http://localhost:3000`) and dashboard (`http://localhost:5173`).
+
+### Stop services
 
 ```bash
-npm run seed
-# -> prints HEALER_SERVICE_TOKEN, HEALER_TENANT_ID, HEALER_PROJECT_ID
-# -> copy these into healer-agent/.env
+npm run stop
 ```
 
-3. Start API server
+### Reset seed data
 
 ```bash
-npm run dev
+npm run seed:reset
 ```
 
-4. Start dashboard
-
-```bash
-cd dashboard && npm run dev
-# -> opens at http://localhost:5173
-```
-
-5. In healer-agent, run unit tests
-
-```bash
-npm run test:unit
-# -> healing events will appear in the dashboard
-```
+### Manual notes
+- Add `ANTHROPIC_API_KEY` into `.env` to enable LLM suggestions.
+- If `../ai-test-stabilizer` does not exist, copy printed env values manually.
 
